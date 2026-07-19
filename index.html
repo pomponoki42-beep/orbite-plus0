@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelMelt - Jeux, Filtres & Classement</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 PixelMelt - Jeux & Classement</h1>
+
+    <!-- Section Jeux -->
+    <div class="card">
+      <h2>📜 Liste des Jeux</h2>
+      <div class="filters">
+        <select id="systemFilter">
+          <option value="">Tous les systèmes</option>
+        </select>
+        <select id="regionFilter">
+          <option value="">Toutes les régions</option>
+        </select>
+        <button onclick="filterGames()">Filtrer</button>
+        <button onclick="resetFilters()">Réinitialiser</button>
+      </div>
+      <div id="gamesLoading" class="loading">Chargement des jeux...</div>
+      <div id="gamesList" class="grid" style="display: none;"></div>
+    </div>
+
+    <!-- Section Classement -->
+    <div class="card leaderboard">
+      <h2>🏆 Classement des Joueurs</h2>
+      <div class="add-player-form">
+        <input type="text" id="playerName" placeholder="Nom du joueur" required>
+        <select id="playerGame" required>
+          <option value="">Sélectionner un jeu</option>
+        </select>
+        <input type="number" id="playerKills" placeholder="Kills" min="0" required>
+        <input type="number" id="playerScore" placeholder="Score" min="0" required>
+        <button onclick="addPlayer()">Ajouter au classement</button>
+      </div>
+      <div id="leaderboard">
+        <p style="text-align: center; color: #aaa;">Aucun joueur enregistré pour l'instant.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
